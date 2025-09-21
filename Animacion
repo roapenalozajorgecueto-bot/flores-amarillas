@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramo de Flores Amarillas Mágico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="scene">
+
+            <!-- 🌻 Ramo de flores -->
+            <div class="flower-bouquet">
+
+                <!-- Tallo principal del ramo -->
+                <div class="bunch-stem"></div>
+
+                <!-- Flor 1 -->
+                <div class="flower flower-1" data-delay="0">
+                    <div class="stem">
+                        <div class="vein"></div>
+                    </div>
+                    <div class="petals">
+                        <div class="petal p-1"></div>
+                        <div class="petal p-2"></div>
+                        <div class="petal p-3"></div>
+                        <div class="petal p-4"></div>
+                        <div class="petal p-5"></div>
+                        <div class="petal p-6"></div>
+                        <div class="petal p-7"></div>
+                        <div class="petal p-8"></div>
+                        <div class="petal p-9"></div>
+                        <div class="petal p-10"></div>
+                        <div class="petal p-11"></div>
+                        <div class="petal p-12"></div>
+                    </div>
+                    <div class="center">
+                        <div class="pollen"></div>
+                    </div>
+                </div>
+
+                <!-- Flor 2 -->
+                <div class="flower flower-2" data-delay="0.4">
+                    <div class="stem">
+                        <div class="vein"></div>
+                    </div>
+                    <div class="petals">
+                        <div class="petal p-1"></div>
+                        <div class="petal p-2"></div>
+                        <div class="petal p-3"></div>
+                        <div class="petal p-4"></div>
+                        <div class="petal p-5"></div>
+                        <div class="petal p-6"></div>
+                        <div class="petal p-7"></div>
+                        <div class="petal p-8"></div>
+                        <div class="petal p-9"></div>
+                        <div class="petal p-10"></div>
+                        <div class="petal p-11"></div>
+                        <div class="petal p-12"></div>
+                    </div>
+                    <div class="center">
+                        <div class="pollen"></div>
+                    </div>
+                </div>
+
+                <!-- Flor 3 -->
+                <div class="flower flower-3" data-delay="0.8">
+                    <div class="stem">
+                        <div class="vein"></div>
+                    </div>
+                    <div class="petals">
+                        <div class="petal p-1"></div>
+                        <div class="petal p-2"></div>
+                        <div class="petal p-3"></div>
+                        <div class="petal p-4"></div>
+                        <div class="petal p-5"></div>
+                        <div class="petal p-6"></div>
+                        <div class="petal p-7"></div>
+                        <div class="petal p-8"></div>
+                        <div class="petal p-9"></div>
+                        <div class="petal p-10"></div>
+                        <div class="petal p-11"></div>
+                        <div class="petal p-12"></div>
+                    </div>
+                    <div class="center">
+                        <div class="pollen"></div>
+                    </div>
+                </div>
+
+                <!-- 🌿 Hojas -->
+                <div class="leaf l1"></div>
+                <div class="leaf l2"></div>
+                <div class="leaf l3"></div>
+
+            </div>
+
+            <!-- 💡 Lámpara -->
+            <div class="lamp">
+                <div class="lamp-cord"></div>
+                <div class="lamp-shade"></div>
+                <div class="lamp-light"></div>
+            </div>
+
+            <!-- ✨ Efecto de luz -->
+            <div class="light-effect"></div>
+
+        </div>
+    </div>
+
+    <!-- 🧠 JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+// Esperar a que el DOM esté completamente cargado
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Agregar interactividad adicional
+    const flowers = document.querySelectorAll('.flower');
+    const lamp = document.querySelector('.lamp');
+    const lightEffect = document.querySelector('.light-effect');
+    
+    // Efecto de parpadeo cuando la lámpara se enciende
+    setTimeout(() => {
+        document.body.style.background = 'linear-gradient(135deg, #2c1810 0%, #3e2723 50%, #4e342e 100%)';
+        document.body.style.transition = 'background 2s ease-out';
+    }, 6000);
+    
+    // Efecto de brillo en los pétalos cuando se iluminan
+    setTimeout(() => {
+        flowers.forEach(flower => {
+            const petals = flower.querySelectorAll('.petal');
+            petals.forEach(petal => {
+                petal.style.background = 'linear-gradient(45deg, #ffeb3b, #fff59d, #fffde7)';
+                petal.style.transition = 'background 1s ease-out';
+                petal.style.boxShadow = '0 4px 20px rgba(255, 235, 59, 1)';
+            });
+        });
+    }, 6500);
+    
+    // Efecto de partículas de luz
+    createLightParticles();
+    
+    // Sonido visual (efecto de onda)
+    createSoundWaves();
+});
+
+// Crear partículas de luz
+function createLightParticles() {
+    const scene = document.querySelector('.scene');
+    
+    setTimeout(() => {
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'light-particle';
+            particle.style.cssText = `
+                position: absolute;
+                width: 4px;
+                height: 4px;
+                background: #ffeb3b;
+                border-radius: 50%;
+                top: 50%;
+                left: 50%;
+                opacity: 0;
+                animation: particleFloat 3s ease-out ${i * 0.1}s forwards;
+                pointer-events: none;
+            `;
+            
+            // Posición aleatoria
+            const angle = (Math.PI * 2 * i) / 20;
+            const distance = 100 + Math.random() * 200;
+            particle.style.transform = `translate(-50%, -50%) rotate(${angle}rad) translateX(${distance}px)`;
+            
+            scene.appendChild(particle);
+        }
+    }, 6500);
+}
+
+// Crear ondas de sonido visual
+function createSoundWaves() {
+    const scene = document.querySelector('.scene');
+    
+    setTimeout(() => {
+        for (let i = 0; i < 3; i++) {
+            const wave = document.createElement('div');
+            wave.style.cssText = `
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 100px;
+                height: 100px;
+                border: 2px solid rgba(255, 235, 59, 0.6);
+                border-radius: 50%;
+                transform: translate(-50%, -50%);
+                opacity: 0;
+                animation: soundWave 2s ease-out ${i * 0.3}s forwards;
+                pointer-events: none;
+            `;
+            scene.appendChild(wave);
+        }
+    }, 6200);
+}
+
+// Agregar animaciones CSS adicionales dinámicamente
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes particleFloat {
+        0% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+        }
+        50% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        100% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+        }
+    }
+    
+    @keyframes soundWave {
+        0% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+        }
+        50% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        100% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(3);
+        }
+    }
+`;
+document.head.appendChild(style);
+
+// Efecto de mouse move para interactividad
+document.addEventListener('mousemove', function(e) {
+    const flowers = document.querySelectorAll('.flower');
+    const mouseX = e.clientX / window.innerWidth;
+    const mouseY = e.clientY / window.innerHeight;
+    
+    flowers.forEach((flower, index) => {
+        const offsetX = (mouseX - 0.5) * 20 * (index + 1);
+        const offsetY = (mouseY - 0.5) * 10 * (index + 1);
+        flower.style.transform += ` translate(${offsetX}px, ${offsetY}px)`;
+    });
+});
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Ramo centrado */
+.flower-bouquet {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 450px;
+}
+
+/* Tallo grueso del ramo */
+.bunch-stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 180px;
+    background: linear-gradient(to top, #2d4a1a, #4a7c2e);
+    border-radius: 10px;
+    box-shadow: inset -3px 0 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Flores individuales */
+.flower {
+    position: absolute;
+    bottom: 180px;
+    width: 140px;
+    height: 220px;
+    opacity: 0;
+    transform: scale(0.6) translateY(60px);
+    animation: bloom 2.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+    animation-delay: var(--d);
+}
+
+.flower-1 { left: 50%; transform-origin: bottom center; --d: 0s; }
+.flower-2 { left: 20%; transform-origin: bottom left; --d: 0.4s; }
+.flower-3 { left: 70%; transform-origin: bottom right; --d: 0.8s; }
+
+/* Tallo fino */
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 6px;
+    height: 140px;
+    background: linear-gradient(to top, #2d5016, #4a7c2e);
+    border-radius: 3px;
+    transform: translateX(-50%);
+    box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.3);
+}
+
+.vein {
+    position: absolute;
+    width: 1px;
+    height: 100%;
+    left: 2px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Pétalos hiperrealistas */
+.petals {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 140px;
+}
+
+.petal {
+    position: absolute;
+    width: 44px;
+    height: 68px;
+    background: radial-gradient(ellipse at 30% 20%, #fff59d, #ffd700, #ffb300);
+    border-radius: 50% 10% 50% 10%;
+    transform-origin: bottom center;
+    box-shadow:
+        inset 0 -4px 8px rgba(0, 0, 0, 0.15),
+        0 2px 6px rgba(0, 0, 0, 0.2);
+    animation: petalShine 3s ease-in-out infinite alternate;
+}
+
+/* 12 pétalos con ángulos reales */
+.p-1  { transform: rotate(0deg)   translateY(-34px); }
+.p-2  { transform: rotate(30deg)  translateY(-34px); }
+.p-3  { transform: rotate(60deg)  translateY(-34px); }
+.p-4  { transform: rotate(90deg)  translateY(-34px); }
+.p-5  { transform: rotate(120deg) translateY(-34px); }
+.p-6  { transform: rotate(150deg) translateY(-34px); }
+.p-7  { transform: rotate(180deg) translateY(-34px); }
+.p-8  { transform: rotate(210deg) translateY(-34px); }
+.p-9  { transform: rotate(240deg) translateY(-34px); }
+.p-10 { transform: rotate(270deg) translateY(-34px); }
+.p-11 { transform: rotate(300deg) translateY(-34px); }
+.p-12 { transform: rotate(330deg) translateY(-34px); }
+
+/* Centro con textura */
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 36px;
+    height: 36px;
+    background: radial-gradient(circle, #8b4513 30%, #d2691e 100%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.pollen {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 1px, transparent 1px);
+    background-size: 4px 4px;
+    border-radius: inherit;
+}
+
+/* Hojas naturales */
+.leaf {
+    position: absolute;
+    bottom: 80px;
+    width: 48px;
+    height: 80px;
+    background: linear-gradient(135deg, #228b22, #32cd32);
+    border-radius: 0 100% 0 100%;
+    opacity: 0;
+    transform-origin: bottom center;
+    animation: leafGrow 1.2s ease forwards;
+}
+
+.l1 { left: 35%; transform: rotate(-25deg); animation-delay: 1.6s; }
+.l2 { right: 35%; transform: rotate(25deg); animation-delay: 1.8s; }
+.l3 { left: 50%; transform: rotate(-5deg); animation-delay: 2s; }
+
+/* Lámpara */
+.lamp {
+    position: absolute;
+    top: -300px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: lampFall 2s ease-in 4s forwards;
+}
+
+.lamp-cord {
+    width: 4px;
+    height: 100px;
+    background: #333;
+    margin: 0 auto;
+}
+
+.lamp-shade {
+    width: 120px;
+    height: 80px;
+    background: linear-gradient(to bottom, #2c2c2c, #1a1a1a);
+    border-radius: 60px 60px 0 0;
+    position: relative;
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.lamp-light {
+    position: absolute;
+    width: 100px;
+    height: 20px;
+    background: radial-gradient(circle, #ffeb3b, #ffc107);
+    border-radius: 50%;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: lampGlow 1s ease-out 6s forwards;
+}
+
+/* Efecto de luz */
+.light-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(255, 235, 59, 0.6) 0%, rgba(255, 193, 7, 0.3) 30%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: lightEffect 2s ease-out 6s forwards;
+    pointer-events: none;
+}
+
+/* Animaciones */
+@keyframes bloom {
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes petalShine {
+    to {
+        filter: brightness(1.15);
+    }
+}
+
+@keyframes leafGrow {
+    to {
+        opacity: 0.9;
+    }
+}
+
+@keyframes lampFall {
+    0% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-300px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(150px);
+    }
+}
+
+@keyframes lampGlow {
+    0% {
+        opacity: 0;
+        box-shadow: 0 0 0 rgba(255, 235, 59, 0);
+    }
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 40px rgba(255, 235, 59, 0.8);
+    }
+}
+
+@keyframes lightEffect {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .flower-bouquet {
+        transform: translateX(-50%) scale(0.7);
+    }
+
+    .lamp {
+        transform: translateX(-50%) scale(0.8);
+    }
+}
